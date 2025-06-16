@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBC Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #ffd700;
+            text-align: center; 
+            margin: 0;
+            padding: 20px;
+        }
+        #game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        #question-text {
+            font-size: 24px;
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+        #options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        #options-container button {
+            background-color: #000;
+            color: #15eff7;
+            border: 2px solid #3166f8;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        #options-container button:hover {
+            background-color: #FFD700;
+            color: #000;
+        }
+        #score-display, #timer-display {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        #lifelines {
+            margin-top: 20px;
+        }
+        #lifelines button {
+            background-color: #fdfdfd;
+            color: #002246;
+            border: 2px solid #1176fa;
+            padding: 10px 20px;
+            margin: 0 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        #lifelines button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .prize-ladder {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            background-color: #1a1a1a;
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid #ffd900;
+        }
+        .prize-ladder div {
+            padding: 5px;
+        }
+        .current-prize {
+            background-color: #b9a324;
+            color: #000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="prize-ladder" id="prize-ladder">
+        <h3>Prize Ladder</h3>
+        <div id="prize-15">₹7,00,00,000</div>
+        <div id="prize-14">₹1,00,00,000</div>
+        <div id="prize-13">₹50,00,000</div>
+        <div id="prize-12">₹25,00,000</div>
+        <div id="prize-11">₹12,50,000</div>
+        <div id="prize-10">₹6,40,000</div>
+        <div id="prize-9">₹3,20,000</div>
+        <div id="prize-8">₹1,60,000</div>
+        <div id="prize-7">₹80,000</div>
+        <div id="prize-6">₹40,000</div>
+        <div id="prize-5">₹20,000</div>
+        <div id="prize-4">₹10,000</div>
+        <div id="prize-3">₹5,000</div>
+        <div id="prize-2">₹3,000</div>
+        <div id="prize-1">₹2,000</div>
+        <div id="prize-0">₹1,000</div>
+    </div>
+
+    <div id="game-container">
+        <h1>Kaun Banega Crorepati</h1>
+        <div id="question-container">
+            <h3 id="question-text">Question will appear here</h3>
+            <div id="options-container">
+                <!-- Options will be inserted here by JavaScript -->
+            </div>
+        </div>
+        <div id="timer-display">Time: 30s</div>
+        <div id="score-display">Score: ₹0</div>
+        <div id="lifelines">
+            <button id="fifty-fifty" onclick="useFiftyFifty()">50:50</button>
+            <button id="phone-friend" onclick="usePhoneAFriend()">Phone a Friend</button>
+        </div>
+    </div>
+
+    <script src="KBC.js"></script>
+</body>
+</html>
